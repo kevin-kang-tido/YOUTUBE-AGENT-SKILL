@@ -41,6 +41,13 @@ Before handing anything over, write the three search queries this video should w
 title and first two description lines contain the words in those queries. If they do not, the
 problem is the title, not the description.
 
+## Khmer channels
+
+If `voice.md` says the channel is in Khmer, write in Khmer from the start - spoken Khmer, not a
+translation of English sentences. If the `khmer-language` skill is installed, follow it for
+wording and captions; for an English draft, use `khmer-voiceover-translator`. Keep names,
+places and technical terms the way the channel already says them.
+
 ## The gate
 
 Nothing here publishes. This skill writes and you publish. Every output ends in a block the user

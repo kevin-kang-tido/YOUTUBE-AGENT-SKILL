@@ -12,9 +12,15 @@ description: >-
 An edit decision list from a timestamped transcript. It prints the cuts. You apply them.
 
 ```bash
-python3 deadair.py transcript.srt              # srt, vtt or whisper json
-python3 deadair.py transcript.srt --floor 0.35 --json
+python "<skill folder>/deadair.py" transcript.srt         # srt, vtt (YouTube auto-captions) or whisper json
+python "<skill folder>/deadair.py" transcript.srt --floor 0.35 --json
 ```
+
+**Running the tools.** They live in this skill's folder - Claude Code shows it as the skill's base
+directory when the skill loads. Use the full path, and `python` on Windows (`python3` there is
+usually the Microsoft Store placeholder) or `python3` on Mac/Linux. Python 3.8+, no packages
+needed. With `khmer-nltk` installed (`pip install khmer-nltk`) Khmer is split into real words;
+without it every tool still works, a little more roughly.
 
 No transcript yet? Ask for one, or produce one first - `whisper`, `faster-whisper`, or the caption
 track YouTube generates on an unlisted upload all work. Do not guess at timings.
@@ -26,6 +32,11 @@ track YouTube generates on an unlisted upload all work. Do not guess at timings.
 - **FILLER** - cues that are nothing but "um", "so yeah", "basically".
 - **REPEAT** - a sentence restarted. Compared against the last cue that was actually speech, not
   the literal previous cue, because most retakes have an "um" between the two attempts.
+
+## Generated narration
+
+A voice-over made by a TTS or voice-clone tool has no ums or retakes, so FILLER and REPEAT find
+nothing. DEAD still matters: long gaps between generated parts are what make it sound glued together.
 
 ## What it will not do
 

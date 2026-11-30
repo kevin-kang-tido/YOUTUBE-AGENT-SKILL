@@ -4,6 +4,13 @@ Copy this to `~/.claude/youtube/voice.md` and fill it in. Every skill in this pa
 minutes here is worth more than any prompt you will ever write, because on YouTube you have to say
 the words out loud and a script in the wrong voice is unreadable on camera.
 
+## Language and channel type
+
+The language the channel speaks (for example: Khmer, spoken and casual; English names kept in
+English). Whether it is on camera, faceless, or animated, and long videos, Shorts, or both. If the
+voice-over is generated (TTS or a voice clone), say which voice, so scripts are written to be read
+by it.
+
 ## Who I am talking to
 
 One person. Name them properly - not "creators", but "someone with under a thousand subs who has

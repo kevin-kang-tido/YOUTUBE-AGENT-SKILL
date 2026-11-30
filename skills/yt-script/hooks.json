@@ -1,6 +1,6 @@
 {
- "version": "1.0",
- "note": "21 hook formulas for YouTube. A YouTube hook is the first 15 seconds and it does three jobs: confirm the click the title promised, raise a question the viewer cannot close, and prove the payoff exists. A hook that only does the third is a summary and it leaks. Every formula here carries the shape, a worked example, the failure mode, and the patterns hookscore.py classifies transcribed speech against.",
+ "version": "1.1",
+ "note": "23 hook formulas for YouTube. A YouTube hook is the first 15 seconds of a long video (the first 1-3 seconds of a Short) and it does three jobs: confirm the click the title promised, raise a question the viewer cannot close, and prove the payoff exists. A hook that only does the third is a summary and it leaks. Every formula carries the shape, a worked example, the failure mode, English patterns (match) and Khmer patterns (match_km) that hookscore.py and swipe.py classify text against. Khmer numerals are read as digits before matching.",
  "rules": [
   "Confirm the title in the first sentence. A hook that ignores its own title is why people leave at 0:08.",
   "One idea. A hook carrying two promises keeps neither.",
@@ -19,6 +19,10 @@
     "\\b\\d+(\\.\\d+)?\\s?%",
     "\\b\\d+ (out of|in) \\d+\\b",
     "\\b\\d{2,}(,\\d{3})+\\b"
+   ],
+   "match_km": [
+    "\\d+(\\.\\d+)?\\s?(%|ភាគរយ)",
+    "\\d+\\s?(នាក់)?\\s?ក្នុងចំណោម\\s?\\d+"
    ]
   },
   {
@@ -31,6 +35,10 @@
     "\\bthis (channel|guy|creator|account)\\b",
     "\\bwent from .* to\\b",
     "\\bin (a|one|two|three|\\d+) (week|month|year)s?\\b"
+   ],
+   "match_km": [
+    "ពី\\s?\\d[\\d,.]*.*ទៅ\\s?\\d",
+    "(ឆាណែល|បុរស|នារី|ក្មេង)ម្នាក់(នេះ)?"
    ]
   },
   {
@@ -43,6 +51,11 @@
     "\\byou('re| are) (probably |still )?(doing|making)\\b",
     "\\bthe (mistake|reason) (everyone|most people|nobody)\\b",
     "\\bstop (doing )?\\b"
+   ],
+   "match_km": [
+    "កំហុស",
+    "(កំពុង|នៅតែ)ធ្វើខុស",
+    "ខុសហើយ"
    ]
   },
   {
@@ -55,6 +68,11 @@
     "\\beveryone (says|thinks|tells you)\\b",
     "\\bis (actually )?wrong\\b",
     "\\bnobody (tells|talks about)\\b"
+   ],
+   "match_km": [
+    "គេ(តែង|តែងតែ)?(និយាយ|ប្រាប់)ថា",
+    "មនុស្សភាគច្រើន(គិត|ជឿ)",
+    "មិនពិតទេ"
    ]
   },
   {
@@ -67,6 +85,11 @@
     "\\bI('m| am) going to show you\\b",
     "\\bhere('s| is) (the|exactly)\\b",
     "\\bon screen\\b"
+   ],
+   "match_km": [
+    "ខ្ញុំនឹងបង្ហាញ",
+    "បង្ហាញ(អ្នក|បងប្អូន)",
+    "(មើល|ឃើញ)ផ្ទាល់"
    ]
   },
   {
@@ -78,6 +101,11 @@
    "match": [
     "\\bthe (best|worst|fastest|easiest|only)\\b",
     "\\bnumber one\\b"
+   ],
+   "match_km": [
+    "បំផុត",
+    "តែមួយគត់",
+    "លើកដំបូង(គេ)?"
    ]
   },
   {
@@ -90,6 +118,11 @@
     "\\bin (the next )?\\d+ (seconds|minutes|hours)\\b",
     "\\bby the end of this video\\b",
     "\\bunder \\d+\\b"
+   ],
+   "match_km": [
+    "ក្នុង(រយៈ)?ពេល\\s?\\d+",
+    "\\d+\\s?(វិនាទី|នាទី|ម៉ោង)",
+    "ត្រឹមតែ\\s?\\d+"
    ]
   },
   {
@@ -102,6 +135,10 @@
     "\\bI (tried|spent|tested|let|gave)\\b",
     "\\bfor \\d+ (days|weeks|months)\\b",
     "\\bso you don'?t have to\\b"
+   ],
+   "match_km": [
+    "ខ្ញុំ(បាន)?(សាកល្បង|ព្យាយាម|ចំណាយ)",
+    "អស់(រយៈពេល)?\\s?\\d+\\s?(ថ្ងៃ|សប្តាហ៍|ខែ|ឆ្នាំ)"
    ]
   },
   {
@@ -111,8 +148,14 @@
    "example": "Why do your videos die at 30 seconds when the topic is fine?",
    "fails_when": "Must be the viewer's question, not yours. Pull it from your own comments.",
    "match": [
-    "^(why|how|what|when|should|can|do|does|is)\\b",
+    "^(why|how|what(?! if\\b)|when|should|can|do|does|is)\\b",
     "\\?\\s*$"
+   ],
+   "match_km": [
+    "^តើ",
+    "\\?\\s*$",
+    "ហេតុ(អ្វី|អី)",
+    "ម៉េច"
    ]
   },
   {
@@ -125,6 +168,11 @@
     "\\bbefore\\b.*\\bafter\\b",
     "\\bthis was\\b.*\\bthis is\\b",
     "\\bused to\\b"
+   ],
+   "match_km": [
+    "មុន.*ក្រោយ",
+    "ធ្លាប់",
+    "ឥឡូវ(នេះ)?"
    ]
   },
   {
@@ -136,8 +184,13 @@
    "match": [
     "\\b(broke|break|breaking) (it )?down\\b",
     "\\bteardown\\b",
-    "\\banalys(ed|ed|is|e)\\b",
+    "\\banaly[sz](ed|is|e|ing)\\b",
     "\\bI pulled\\b"
+   ],
+   "match_km": [
+    "វិភាគ",
+    "បកស្រាយ",
+    "ពិនិត្យមើល"
    ]
   },
   {
@@ -150,6 +203,11 @@
     "\\b\\w+ (plus|\\+) \\w+\\b",
     "\\bcombine\\b",
     "\\btogether\\b"
+   ],
+   "match_km": [
+    "បូក(នឹង)?",
+    "រួមគ្នា",
+    "ផ្សំ"
    ]
   },
   {
@@ -163,6 +221,11 @@
     "\\bdon'?t (upload|post|publish|start)\\b",
     "\\bbefore you\\b",
     "\\bstop\\b"
+   ],
+   "match_km": [
+    "កុំ",
+    "ប្រយ័ត្ន",
+    "មុន(ពេល)?(អ្នក|បងប្អូន)"
    ]
   },
   {
@@ -174,6 +237,10 @@
    "match": [
     "^\\d+ \\w+",
     "\\b(here are|these are) \\d+\\b"
+   ],
+   "match_km": [
+    "^\\d+\\s?(យ៉ាង|ចំណុច|រឿង|វិធី|ហេតុផល|កន្លែង)",
+    "(វិធី|ចំណុច|រឿង|ហេតុផល|កន្លែង)\\s?\\d+"
    ]
   },
   {
@@ -187,6 +254,10 @@
     "\\bscreenshot\\b",
     "\\bproof\\b",
     "\\breceipts?\\b"
+   ],
+   "match_km": [
+    "ភស្តុតាង",
+    "នេះ(គឺ)?ជា(រូបថត|ឯកសារ)"
    ]
   },
   {
@@ -199,6 +270,12 @@
     "\\b(nobody|almost nobody|most people) (knows?|opens?|uses?)\\b",
     "\\bhidden\\b",
     "\\bburied\\b"
+   ],
+   "match_km": [
+    "(គ្មាន|តិច)(នរណា|អ្នកណា|មនុស្ស)",
+    "អាថ៌កំបាំង",
+    "សម្ងាត់",
+    "លាក់"
    ]
   },
   {
@@ -212,6 +289,12 @@
     "\\bnever\\b",
     "\\bin one\\b",
     "\\bzero\\b"
+   ],
+   "match_km": [
+    "ដោយមិន",
+    "មិនដែល",
+    "សូន្យ",
+    "មិនអាចទៅរួច"
    ]
   },
   {
@@ -225,6 +308,11 @@
     "\\bversus\\b",
     "\\bwhich (one )?(is|wins)\\b",
     "\\bsame .* (three|two) ways\\b"
+   ],
+   "match_km": [
+    "ធៀបនឹង",
+    "ប្រៀបធៀប",
+    "មួយណា(ល្អ|ឈ្នះ|ខ្លាំង)"
    ]
   },
   {
@@ -237,6 +325,12 @@
     "\\bevery (video|post) .* starts\\b",
     "\\bit all (starts|started)\\b",
     "\\bthe (real )?reason\\b"
+   ],
+   "match_km": [
+    "ហេតុផលពិត",
+    "ចាប់ផ្តើម(ពី|ចេញពី)",
+    "ដើមកំណើត",
+    "ប្រវត្តិ"
    ]
   },
   {
@@ -250,6 +344,11 @@
     "\\bis changing\\b",
     "\\bno longer\\b",
     "\\bas of\\b"
+   ],
+   "match_km": [
+    "(សប្តាហ៍|ខែ|ឆ្នាំ)(នេះ|ក្រោយ)",
+    "លែង",
+    "ចាប់ពី"
    ]
   },
   {
@@ -262,6 +361,46 @@
     "^if you\\b",
     "\\bfor (anyone|everyone|people) who\\b",
     "\\byou specifically\\b"
+   ],
+   "match_km": [
+    "^(បើ|ប្រសិនបើ)\\s?(អ្នក|បងប្អូន)",
+    "សម្រាប់(អ្នក|បងប្អូន)ដែល"
+   ]
+  },
+  {
+   "id": "the-what-if",
+   "name": "The What If",
+   "shape": "Change one rule of the world, then go straight to the first thing it breaks.",
+   "example": "What if the Earth stopped spinning for one second? The first thing you would feel is not the dark.",
+   "fails_when": "Dies if the second sentence is a definition or a history lesson. Go to the first concrete consequence, on screen.",
+   "match": [
+    "^what if\\b",
+    "\\bwhat would happen if\\b",
+    "\\bimagine (if|that)\\b"
+   ],
+   "match_km": [
+    "^(ចុះ)?(បើ|ប្រសិនបើ|បើសិនជា)",
+    "ចុះបើ",
+    "ស្រមៃ(មើល)?",
+    "នឹងកើត(អ្វី|អី)"
+   ]
+  },
+  {
+   "id": "the-cold-open",
+   "name": "The Cold Open",
+   "shape": "Drop the viewer into the story at its most tense moment, then rewind to how it started.",
+   "example": "At 3 a.m. the water was already at the door. Nobody in the village had slept.",
+   "fails_when": "It must be a real moment from later in the story, and you must get back to it. A cold open you never return to is a broken promise.",
+   "match": [
+    "^(at|in) \\d",
+    "\\b(one|that|late one) (night|morning|evening)\\b",
+    "\\bwas already\\b"
+   ],
+   "match_km": [
+    "^(នៅ)?(យប់|ព្រឹក|ល្ងាច|ថ្ងៃ)(មួយ|នោះ)",
+    "ឆ្នាំ\\s?\\d{4}",
+    "ម៉ោង\\s?\\d+",
+    "រួចទៅហើយ"
    ]
   }
  ]

@@ -25,10 +25,17 @@ reject one without reading the whole transcript.
 ## Writing each one
 
 - **A NEW first line.** The long video's line assumes context this viewer does not have. Write the
-  replacement and run it through `../yt-script/hookscore.py`.
+  replacement and run it through `../yt-script/hookscore.py --short` (Khmer works).
 - **On-screen text for the first two seconds**, different words from the spoken line.
 - **A loop point**: what the last line sets up so the first line answers it.
 - Vertical framing note - what gets cropped out of a 16:9 frame and whether that matters.
+
+## Khmer channels
+
+If `voice.md` says the channel is in Khmer, write in Khmer from the start - spoken Khmer, not a
+translation of English sentences. If the `khmer-language` skill is installed, follow it for
+wording and captions; for an English draft, use `khmer-voiceover-translator`. Keep names,
+places and technical terms the way the channel already says them.
 
 ## The gate
 

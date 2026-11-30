@@ -45,6 +45,13 @@ Sort what the user pastes into four piles and say how many are in each before wr
 Say which ONE comment to pin and why. Pin the question the most people also have, not the nicest
 one. Heart generously - it costs nothing and it is visible.
 
+## Khmer channels
+
+If `voice.md` says the channel is in Khmer, write in Khmer from the start - spoken Khmer, not a
+translation of English sentences. If the `khmer-language` skill is installed, follow it for
+wording and captions; for an English draft, use `khmer-voiceover-translator`. Keep names,
+places and technical terms the way the channel already says them.
+
 ## The gate
 
 Nothing here publishes. This skill writes and you publish. Every output ends in a block the user

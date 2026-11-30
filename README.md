@@ -1,109 +1,165 @@
-# The YouTube agent skill
+# YouTube Agent Skill for Claude
 
-Eleven Claude skills that run a YouTube channel. Free, MIT, no signup, no API key, nothing to
-connect.
+**11 Claude skills and 6 Python tools for running a YouTube channel, from the first idea to the
+channel audit.**
 
-One of them writes your script off 21 hook formulas and scores the hook before you waste a take on
-it. One lints the title and the thumbnail as a single pairing, because writing them separately is
-why half of your click surface says the same thing twice. One reads your audience-retention export
-and tells you the exact second people left and what you were saying when they did. One turns a
-transcript into an edit decision list. One finds the Shorts already hiding inside a long video. One
-goes and finds what is working in your niche and ranks it by how far each video beat its own
-channel, not by how big the channel is.
+Works in **English and Khmer (ភាសាខ្មែរ)**, for long videos and **Shorts**. Free and open source
+(MIT). No signup, no API key, nothing to connect. The skills write the work and you publish it
+yourself.
 
-**Nothing gets published until you do it.** These skills write. You upload.
+Works in **English and Khmer (ខ្មែរ)**, for **long videos and Shorts**, on **Windows, Mac and Linux**.
+
+---
+
+## What it does
+
+| Stage | Skill | What you get |
+| --- | --- | --- |
+| Plan | `/yt-plan` | A weekly or monthly upload plan sized to the hours you actually have: one main video, one quick video and three Shorts. |
+| Research | `/yt-viral` | The videos working in your niche, ranked by how far each one beat its own channel's median, with the formula it used. |
+| Script | `/yt-script` | Five hooks built from [23 hook formulas](skills/yt-script/hooks.json) (English and Khmer patterns, including What If and Cold Open for story channels), each one scored, then the full spoken script with the retention beats marked. |
+| Package | `/yt-package` | The title and the thumbnail text written as one pair, then checked for truncation, repeated words and vague wording. |
+| Edit | `/yt-edit` | An edit decision list from your transcript: dead air, filler words and retakes, with timecodes. |
+| Publish | `/yt-seo` | The description, the few tags worth adding, and the three searches this video should win. |
+| Publish | `/yt-chapters` | Chapters made from a transcript and checked against YouTube's rules so they actually show up. |
+| Repurpose | `/yt-shorts` | The Shorts already inside a long video, each with a new opening line. |
+| Engage | `/yt-comment` | Comments sorted into four groups, replies written in your voice, and the one to pin. |
+| Analyse | `/yt-retention` | Your retention export read for you: where the hook loses people, the sharp drops, and what to change. |
+| Analyse | `/yt-audit` | A review of the whole channel that ends in **one** fix to make first. |
+
+---
 
 ## Install
 
-Paste this into Claude:
+### Option 1: Ask Claude
+
+Paste this into Claude Code:
 
 ```
-https://github.com/Jakeschincariol/youtube-agent-skill
+https://github.com/kevin-kang-tido/YOUTUBE-AGENT-SKILL
 
 Install this skill, then confirm /yt-script works.
 ```
 
-Or do it yourself, in Claude Code:
+### Option 2: Copy the skills yourself
 
 ```bash
-git clone https://github.com/Jakeschincariol/youtube-agent-skill.git
-cp -r youtube-agent-skill/skills/yt-* ~/.claude/skills/
+git clone https://github.com/kevin-kang-tido/YOUTUBE-AGENT-SKILL.git
+cp -r YOUTUBE-AGENT-SKILL/skills/yt-* ~/.claude/skills/
 ```
 
-Or as a plugin:
+To use the skills in one project only, copy the folders into that project's `.claude/skills/`
+folder instead.
+
+### Option 3: Install as a plugin
 
 ```
-/plugin marketplace add Jakeschincariol/youtube-agent-skill
+/plugin marketplace add kevin-kang-tido/YOUTUBE-AGENT-SKILL
 /plugin install youtube-agent
 ```
 
-Project-local instead of global: copy the same folders into your repo's `.claude/skills/`. No Claude
-Code at all? Paste any single `SKILL.md` at the top of a chat and it runs as a mode. You lose the six
-Python tools, which is most of the point of `/yt-script`, `/yt-retention` and `/yt-edit`, but the
-rest works.
+### No Claude Code?
 
-Then spend ten minutes on [`templates/voice.md`](templates/voice.md). Copy it to
-`~/.claude/youtube/voice.md` and fill it in, or send Claude three of your own videos and say "write
-my voice.md from these". Every skill reads that file. It matters more here than anywhere else,
-because you have to say the words out loud.
+Paste any single `SKILL.md` at the top of a Claude chat and it works as a mode. The Python tools
+won't run there, so `/yt-script`, `/yt-retention` and `/yt-edit` lose most of their value. The
+other skills work normally.
 
-## The eleven
+---
 
-| command | what it does |
-| --- | --- |
-| `/yt-script` | One idea into a script. Five hooks off [21 formulas](skills/yt-script/hooks.json), scored, then the spoken script with the retention beats marked. |
-| `/yt-package` | Title and thumbnail as one pairing, linted for truncation, duplication and vagueness. |
-| `/yt-edit` | A transcript into an edit decision list: dead air, filler cues, retakes, with timecodes. |
-| `/yt-comment` | The comment section triaged into four piles, then replies in your voice. Says which one to pin. |
-| `/yt-plan` | A week that fits the hours you actually have. One anchor, one cheap one, three Shorts. |
-| `/yt-viral` | What is working in your niche, ranked by multiple over each channel's own median. |
-| `/yt-retention` | Your retention export read properly: hook leak, the cliffs, the slide, and what to change. |
-| `/yt-shorts` | The Shorts already inside a long video, with a new first line written for each. |
-| `/yt-seo` | The description, the tags that are worth having, and the three queries this should win. |
-| `/yt-chapters` | Chapters from a transcript, validated against YouTube's own rules so they render. |
-| `/yt-audit` | The whole channel, ending in ONE fix rather than twenty. |
+## Set up your voice (10 minutes)
 
-## The six tools
+Every skill reads one file that describes how you talk.
 
-Every one of these runs on a clean Python 3 with no dependencies. They are the reason the skills are
-not just prompts.
+1. Copy [`templates/voice.md`](templates/voice.md) to `~/.claude/youtube/voice.md`.
+2. Fill it in, or send Claude three of your own videos and say *"write my voice.md from these"*.
+
+This matters more for YouTube than for written content, because you have to say the script out
+loud.
+
+---
+
+## The Python tools
+
+All six run on plain Python 3.8+ with no extra packages. On Windows use `python`; on Mac/Linux use
+`python3`.
 
 ```bash
-python3 skills/yt-script/hookscore.py --hook "one line"        # 5-property hook panel
-python3 skills/yt-package/title.py --title "..." --thumb "..." # title + thumbnail linter
-python3 skills/yt-edit/deadair.py transcript.srt               # edit decision list
-python3 skills/yt-chapters/chapters.py transcript.srt          # validated chapters
-python3 skills/yt-retention/retention.py retention.csv         # where they left, and why
-python3 skills/yt-viral/swipe.py collected.json --min 2.0      # outliers by own-channel multiple
+python skills/yt-script/hookscore.py --hook "one line"          # score a hook on 5 properties
+python skills/yt-script/hookscore.py --short hooks.txt          # score Shorts hooks (first 1-3 s)
+python skills/yt-package/title.py --title "..." --thumb "..."   # check a title + thumbnail pair
+python skills/yt-edit/deadair.py transcript.srt                 # build an edit decision list
+python skills/yt-chapters/chapters.py transcript.srt            # make checked chapters
+python skills/yt-retention/retention.py retention.csv           # find where viewers left
+python skills/yt-viral/swipe.py chanA.json chanB.json --min 2.0 # rank outlier videos (add --shorts)
 ```
 
-## The fine print
+- **Transcripts:** `.srt`, `.vtt` (including YouTube auto-captions) and Whisper `.json`.
+- **Research input:** `yt-dlp --flat-playlist -J` output or a hand-made JSON list. Shorts are
+  compared only with Shorts and long videos only with long videos.
+- **Khmer:** every tool reads and prints UTF-8, so Khmer text, Khmer numerals and emoji work, even on
+  Windows. Khmer has no spaces between words; for better word splitting, install the optional
+  `khmer-nltk` package (`pip install khmer-nltk`). Without it, the tools still work.
 
-The part most packs leave out.
+### Run the tests
 
-**It does not publish.** YouTube's Data API would allow it with your own OAuth, which makes this
-pack different from the LinkedIn and Instagram ones, where posting is not available at all. It is
-still not built here: every skill ends in a block you copy and a question — ship it, or change it?
-Anything that claims to run your channel unattended should be read with that distinction in mind.
+```bash
+python -m unittest discover -s tests -v
+```
 
-**`hookscore.py` is a heuristic, not a predictor.** The panel was built and calibrated against 74
-real short-form hooks (the first 15 seconds of auto-captions, top-8 and bottom-8 by views across
-five channels). It separates deliberately bad hooks from real ones well. It separates a given
-creator's hits from their own misses barely at all. A low score is a reason to look again; a high
-score is not a promise.
+---
 
-**The formula classifier is about the words, not the result.** When `/yt-viral` says a title used
-The Statistic, that is a judgement about the title you can see, not a claim about why the video got
-its views.
+## Project layout
 
-**`/yt-viral` reads, it does not scrape.** Public listings only. It never logs in as you and never
-touches your credentials.
+```
+youtube-agent-skill/
+├── .claude-plugin/     # plugin and marketplace files
+├── skills/
+│   ├── yt-audit/
+│   ├── yt-chapters/    # + chapters.py
+│   ├── yt-common/      # textkit.py: shared UTF-8, Khmer and transcript helpers
+│   ├── yt-comment/
+│   ├── yt-common/      # textkit.py - shared UTF-8, English + Khmer text and transcript helpers (not a skill)
+│   ├── yt-edit/        # + deadair.py
+│   ├── yt-package/     # + title.py
+│   ├── yt-plan/
+│   ├── yt-retention/   # + retention.py
+│   ├── yt-script/      # + hookscore.py, hooks.json
+│   ├── yt-seo/
+│   ├── yt-shorts/
+│   └── yt-viral/       # + swipe.py
+├── templates/
+│   └── voice.md        # your voice profile template
+└── tests/
+    └── test_tools.py   # standard-library tests for every tool
+```
 
-**Tags barely matter** and this pack says so instead of selling you a tag generator.
+---
 
-**Nothing invents a number.** If a skill wants a figure it does not have, it asks you for it or
-writes the line without it.
+## Limits
 
-## Licence
+- **It never publishes.** Every skill ends with text you copy and a question: use it, or change it?
+  You do the upload.
+- **The hook score is a guide, not a prediction.** `hookscore.py` uses hand-set weights, tuned on
+  real short-form English hooks from five channels. It tells weak hooks from real ones well, but it
+  can't reliably tell a creator's hits from their misses. The Khmer panel uses the same five
+  properties with Khmer cue words and has not been checked against Khmer view data. A low score
+  means look again. A high score is not a promise.
+- **If you copy skills one by one,** copy `yt-common/` too. The tools that read text need it, and
+  `chapters.py` and `retention.py` also need `yt-edit/`.
+- **The formula labels describe the words, not the results.** When `/yt-viral` says a title used
+  a formula, that describes the title, not why the video got its views.
+- **`/yt-viral` only reads public pages.** It never logs in as you or touches your passwords.
+- **Tags barely matter**, and this pack tells you so.
+- **No made-up numbers.** If a skill needs a figure it doesn't have, it asks you or leaves it out.
 
-MIT. Use it, change it, ship it.
+---
+
+## Credits
+
+Based on [youtube-agent-skill](https://github.com/Jakeschincariol/youtube-agent-skill) by Jake
+Schincariol, used under the MIT License. This version adds Khmer support, Shorts modes, more
+transcript formats, `yt-dlp` input, two new hook formulas and a test suite.
+
+## License
+
+[MIT](LICENSE). Use it, change it, share it.

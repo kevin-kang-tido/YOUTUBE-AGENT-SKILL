@@ -13,9 +13,15 @@ The title and the thumbnail are ONE unit. Writing them separately is why most pa
 thumbnail repeats the title, and half the click surface says the same thing twice.
 
 ```bash
-python3 title.py --title "..." --thumb "AI RAN IT"
-python3 title.py titles.txt            # one per line, ranked
+python "<skill folder>/title.py" --title "..." --thumb "AI RAN IT"
+python "<skill folder>/title.py" titles.txt --thumb "..."   # one per line, ranked (Khmer is fine)
 ```
+
+**Running the tools.** They live in this skill's folder - Claude Code shows it as the skill's base
+directory when the skill loads. Use the full path, and `python` on Windows (`python3` there is
+usually the Microsoft Store placeholder) or `python3` on Mac/Linux. Python 3.8+, no packages
+needed. With `khmer-nltk` installed (`pip install khmer-nltk`) Khmer is split into real words;
+without it every tool still works, a little more roughly.
 
 ## Before you write
 
@@ -34,8 +40,15 @@ python3 title.py titles.txt            # one per line, ranked
   subject.
 - **The thumbnail must not repeat the title.** Different words, same promise.
 - **Three words maximum on the thumbnail.** At feed size a fourth word is a grey smear.
-- **A number, a name or a date** beats every adjective available to you.
+- **A number, a name or a date** beats every adjective available to you. Khmer numerals and
+  spelled-out numbers count.
 - **Two all-caps words is the ceiling** before a title reads as spam.
+
+## Khmer titles
+
+Khmer vowels and subscripts stack on their letter, so a Khmer title looks shorter than its character
+count. The tool judges truncation on visible width - an estimate, so check Studio's preview too.
+Thumbnail text in Khmer: two or three short words, in a heavy face (Koulen or Moul) with an outline.
 
 ## Write ten, keep two
 
